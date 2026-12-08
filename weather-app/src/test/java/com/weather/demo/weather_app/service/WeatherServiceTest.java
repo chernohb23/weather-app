@@ -46,6 +46,7 @@ class WeatherServiceTest {
                 .build();
 
         mockGetCoordinates();
+        mockCoordinatesTransformToDomain();
     }
 
     // from GeocodingProvider
