@@ -1,5 +1,7 @@
 package com.weather.demo.weather_app.service;
 
+import com.weather.demo.weather_app.domain.CityCoordinates;
+import com.weather.demo.weather_app.domain.CityWeather;
 import com.weather.demo.weather_app.domain.WeatherRequestDetails;
 import com.weather.demo.weather_app.entity.GeocodingCoordinatesEntity;
 import com.weather.demo.weather_app.provider.GeocodingProvider;
@@ -54,6 +56,16 @@ class WeatherServiceTest {
                 .build();
 
         when(geocodingProvider.getCoordinates(any())).thenReturn(entity);
+    }
+
+    // from GeocodingCoordinateTransformer
+    private void mockCoordinatesTransformToDomain(){
+        CityCoordinates cityCoordinates = CityCoordinates.builder()
+                .latitude(LATITUDE)
+                .longitude(LONGITUDE)
+                .build();
+
+        when(geocodingCoordinateTransformer.transformToDomain(any())).thenReturn(cityCoordinates);
     }
 
 }
