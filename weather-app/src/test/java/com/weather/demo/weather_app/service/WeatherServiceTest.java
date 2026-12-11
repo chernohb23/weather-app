@@ -23,6 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
+@WebMvcTest(WeatherService.class)
 class WeatherServiceTest {
     public static final String CITY = "Atlanta";
     public static final String LATITUDE = "50.85";
